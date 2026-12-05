@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微软邮箱三种取件方式对比：网页版 / API 取件 / 令牌</title>
+<meta name="description" content="微软 Outlook / Hotmail 邮箱的三种交付形态对比：网页版、API 取件、OAuth 令牌，以及选型、常见翻车点与使用建议。">
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#fff;color:#1f2328;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:26px;line-height:1.35;margin:0 0 10px}
+.lead{color:#57606a;margin:0 0 32px}
+h2{font-size:18px;margin:34px 0 12px;padding-left:10px;border-left:4px solid #2563eb}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+th,td{border:1px solid #d0d7de;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f6f8fa}
+ul{padding-left:20px}
+a{color:#2563eb}
+.note{background:#f6f8fa;border-radius:6px;padding:14px 16px;color:#57606a;font-size:14px}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid #d0d7de;color:#57606a;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>微软邮箱三种取件方式对比：网页版、API 取件、令牌</h1>
+<p class="lead">买 Outlook / Hotmail 账号时，常见的三种交付形态价格差一截。这篇按「能不能自动化」「要不要密码」「长期稳定性」三件事拆开讲。</p>
+
+<h2>一、三种形态是什么</h2>
+<table>
+<tr><th>形态</th><th>拿到什么</th><th>适合谁</th></tr>
+<tr><td>网页版</td><td>邮箱地址 + 密码，直接登 outlook.com</td><td>人工操作：注册、收验证码、养号</td></tr>
+<tr><td>API 取件</td><td>取件地址（接口），按订单批量拉号</td><td>一次要几十上百个号、自己做批处理</td></tr>
+<tr><td>令牌（OAuth）</td><td>refresh_token，接 Graph / IMAP 收发信</td><td>只要收发信、不想反复登录</td></tr>
+</table>
+
+<h2>二、选型就看三件事</h2>
+<ul>
+<li><strong>要不要密码</strong>：要登网页、要改密、要绑手机，只能选网页版或 API；只要收发信，令牌最省事。</li>
+<li><strong>要不要批量</strong>：一个个登，网页版够用；要自动化，必须有 API 或令牌。</li>
+<li><strong>要不要长期</strong>：令牌号在没被风控时最稳，一旦触发验证基本报废；网页版号要自己维护辅助邮箱。</li>
+</ul>
+
+<h2>三、两个最容易翻车的点</h2>
+<ul>
+<li><strong>同一出口 IP 批量登录</strong>：几十个号挂一个 IP，第二天能活一半算运气好。按 IP 分组、小量放量。</li>
+<li><strong>辅助邮箱</strong>：买回来第一件事确认辅助邮箱能不能改，改不了等于没有找回路径；2FA 号改安全信息可能要二次验证。</li>
+</ul>
+
+<h2>四、怎么判断卖家靠不靠谱</h2>
+<p>页面上有实时库存数字（不是只写「有货」）、下单自动发卡密、能按订单号自助查单，这三点比任何宣传都实在。库存是真·实时的，说明不会把已经挂掉的死号发给你。</p>
+
+<h2>相关阅读</h2>
+<ul>
+<li><a href="https://www.zkmarz520.cc/p/weiruan-youxiang-goumai">三种取件方式的完整对比与操作步骤</a></li>
+<li><a href="https://www.zkmarz520.cc/p/weiruan-youxiang-lingpai">令牌号怎么用、哪些操作会让令牌失效</a></li>
+<li><a href="https://www.zkmarz520.cc/p/outlook-fuzhu-youxiang">Outlook 辅助邮箱怎么查、怎么改</a></li>
+<li><a href="https://www.zkmarz520.cc/">zk 邮箱工作室 · 微软 / 海外邮箱选购</a></li>
+</ul>
+
+<p class="note">以上为使用经验整理，不构成推荐。账号稳定性以商品标题与卡密说明为准，建议先小量测试再放量。</p>
+
+<footer>本文与 mail-fetch-tool 仓库配套，只讨论读取本人持有凭证的邮箱。</footer>
+</main>
+</body>
+</html>

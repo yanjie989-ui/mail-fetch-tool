@@ -73,3 +73,6 @@
 
 
 
+## 在线版
+
+这份对比指南的网页版可以直接分享给客户或同事：https://yanjie989-ui.github.io/mail-fetch-tool/

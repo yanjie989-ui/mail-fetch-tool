@@ -60,3 +60,16 @@
 - 本脚本仅用于读取你本人持有凭证的邮箱邮件，请在合规业务场景下使用。
 - 账号稳定性以对应商品标题与卡密说明为准，脚本与货源方均不承诺防风控或包过特定项目。
 - 凭证（密码、令牌、2FA 密钥）请本地妥善保存，不要提交到公开仓库或外泄。
+## 使用指南（按取件方式）
+
+不同取件方式在登录、改密、能否自动化上的限制不一样，配套说明放在这里：
+
+- 三种取件方式区别（网页版 / API / 令牌）：https://www.zkmarz520.cc/p/weiruan-youxiang-goumai
+- 令牌（OAuth）号怎么用、哪些操作会让令牌失效：https://www.zkmarz520.cc/p/weiruan-youxiang-lingpai
+- 辅助邮箱怎么查、怎么改：https://www.zkmarz520.cc/p/outlook-fuzhu-youxiang
+- 海外邮箱 POP / IMAP 客户端设置：https://www.zkmarz520.cc/p/haiwai-youxiang-pop-shezhi
+
+> 取件地址与令牌均由卖家在订单卡密里提供，本仓库只负责读取，不保存任何凭证。
+
+
+

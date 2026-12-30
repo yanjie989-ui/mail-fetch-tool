@@ -55,11 +55,6 @@
 - Gmail：https://www.zkmarz520.cc/?c=goods_list&category_id=2
 - 海外邮箱：https://www.zkmarz520.cc/?c=goods_list&category_id=9
 
-## 免责声明
-
-- 本脚本仅用于读取你本人持有凭证的邮箱邮件，请在合规业务场景下使用。
-- 账号稳定性以对应商品标题与卡密说明为准，脚本与货源方均不承诺防风控或包过特定项目。
-- 凭证（密码、令牌、2FA 密钥）请本地妥善保存，不要提交到公开仓库或外泄。
 ## 使用指南（按取件方式）
 
 不同取件方式在登录、改密、能否自动化上的限制不一样，配套说明放在这里：
@@ -71,8 +66,23 @@
 
 > 取件地址与令牌均由卖家在订单卡密里提供，本仓库只负责读取，不保存任何凭证。
 
+## 批量采购与到货验收（2026-12 更新）
 
+如果是按批发拿 Outlook / Hotmail 号做项目，建议到货后先跑一遍抽检再投入使用：
+
+- 邮箱批发规格与批量价格口径：https://www.zkmarz520.cc/p/youxiang-pifa
+- Outlook 邮箱批发（后缀与套餐说明）：https://www.zkmarz520.cc/p/outlook-youxiang-pifa
+- 微软辅助邮箱绑定与替换指南：https://www.zkmarz520.cc/p/weiruan-fuzhu-youxiang
+- 本地 2FA 动态码与卡密整理小工具：https://www.zkmarz520.cc/p/outlook-2fa-gongju
+- 图文版到货验收流程（分时段抽检、2FA 对时、辅助邮箱避坑）：https://zkmail-guide.blogspot.com/2026/12/blog-post_29.html
 
 ## 在线版
 
 这份对比指南的网页版可以直接分享给客户或同事：https://yanjie989-ui.github.io/mail-fetch-tool/
+
+## 免责声明
+
+- 本脚本仅用于读取你本人持有凭证的邮箱邮件，请在合规业务场景下使用。
+- 账号稳定性以对应商品标题与卡密说明为准，脚本与货源方均不承诺防风控或包过特定项目。
+- 凭证（密码、令牌、2FA 密钥）请本地妥善保存，不要提交到公开仓库或外泄。
+

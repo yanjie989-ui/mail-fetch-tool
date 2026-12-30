@@ -1,0 +1,21 @@
+# 凭证配置（严禁提交真实凭证）
+config.yaml
+*.secret
+.env
+
+# Python 缓存与虚拟环境
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+
+# 本地导出结果与系统文件
+output*.csv
+result*.json
+.DS_Store
+Thumbs.db

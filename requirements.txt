@@ -1,0 +1,3 @@
+# fetch.py 仅在读取 YAML 配置时需要 PyYAML；若未安装，脚本内置极简 YAML 解析器同样可运行。
+# totp_2fa.py 与 format_cards.py 为纯标准库工具，零第三方依赖。
+PyYAML>=6.0,<7.0

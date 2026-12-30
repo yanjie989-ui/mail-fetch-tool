@@ -1,0 +1,32 @@
+# mail-fetch-tool 配置示例
+# 复制本文件为 config.yaml 后按实际凭证修改（config.yaml 已加入 .gitignore，不会被提交到仓库）
+
+# 取件模式：api = 取件接口 URL；token = OAuth 令牌（走 Outlook IMAP XOAUTH2）
+mode: api
+
+# 模式一：API 取件
+# 填入你的完整取件接口地址，例如 http://你的取件服务器:8000/emails
+address: "http://127.0.0.1:8000/emails"
+
+# 附加到取件 URL 的查询参数（按你的取件接口要求调整；不需要的参数整行删掉）
+api_params:
+  email: "demo@outlook.com"
+
+# 模式二：OAuth 令牌（使用时把 mode 改成 token，并注释/清空上面的 api_params）
+# 方式 A：直接给 access_token（填入 address 字段即可）
+# email: "you@outlook.com"
+# address: "你的 Access Token"
+# 方式 B：给 refresh_token 自动刷新（更省心，需配套 client_id）
+# email: "you@outlook.com"
+# client_id: "你的应用 Client ID"
+# refresh_token: "你的 Refresh Token"
+# address: ""   # 使用 refresh_token 时 address 可留空
+
+# 通用选项
+fetch_trash: true      # --inbox 时是否同时拉取垃圾箱（默认 true）
+mark_seen: false       # 拉取后是否标记为已读（默认 false，只读不改动邮箱状态）
+limit: 10              # 每个目录最多拉取多少封
+timeout: 25            # HTTP / IMAP 超时秒数
+trash_folder: "Junk"   # token 模式下 Outlook 垃圾箱目录名（默认 Junk）
+# imap_host: "outlook.office365.com"
+# imap_port: 993

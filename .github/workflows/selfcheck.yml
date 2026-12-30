@@ -1,0 +1,32 @@
+name: self-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  self-check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Compile check
+        run: python -m py_compile fetch.py totp_2fa.py format_cards.py
+      - name: Offline self-check
+        run: python fetch.py --self-check
+      - name: Card formatter smoke test
+        shell: bash
+        run: |
+          printf 'demo1@outlook.com----Pass123----JBSWY3DPEHPK3PXP----0123456789abcdef0123456789abcdef\n' > cards_sample.txt
+          python format_cards.py cards_sample.txt out_sample.csv
+          python -c "import csv; rows=list(csv.DictReader(open('out_sample.csv', encoding='utf-8-sig'))); assert len(rows)==1 and rows[0]['邮箱']=='demo1@outlook.com', rows; print('CSV smoke OK')"

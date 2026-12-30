@@ -1,66 +1,60 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>微软邮箱三种取件方式对比：网页版 / API 取件 / 令牌</title>
-<meta name="description" content="微软 Outlook / Hotmail 邮箱的三种交付形态对比：网页版、API 取件、OAuth 令牌，以及选型、常见翻车点与使用建议。">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微软邮箱三种取件方式对比与批量到货验收指南 | mail-fetch-tool</title>
+<meta name="description" content="Outlook / Hotmail 网页版、API 取件、OAuth 令牌三种方式对比，附批量买号到货抽检流程、辅助邮箱换绑与 2FA 离线验码指南。">
 <style>
-:root{color-scheme:light}
-body{margin:0;background:#fff;color:#1f2328;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
-h1{font-size:26px;line-height:1.35;margin:0 0 10px}
-.lead{color:#57606a;margin:0 0 32px}
-h2{font-size:18px;margin:34px 0 12px;padding-left:10px;border-left:4px solid #2563eb}
-table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
-th,td{border:1px solid #d0d7de;padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#f6f8fa}
-ul{padding-left:20px}
-a{color:#2563eb}
-.note{background:#f6f8fa;border-radius:6px;padding:14px 16px;color:#57606a;font-size:14px}
-footer{margin-top:44px;padding-top:14px;border-top:1px solid #d0d7de;color:#57606a;font-size:14px}
+  body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; max-width: 820px; margin: 32px auto; padding: 0 18px; line-height: 1.75; color: #1f2937; }
+  h1 { font-size: 24px; border-bottom: 3px solid #2563eb; padding-bottom: 10px; }
+  h2 { font-size: 19px; margin-top: 28px; color: #111827; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
+  th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; }
+  th { background: #f3f4f6; }
+  a { color: #1d4ed8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .box { background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px 16px; margin: 18px 0; }
+  .links li { margin-bottom: 6px; }
 </style>
 </head>
 <body>
-<main>
-<h1>微软邮箱三种取件方式对比：网页版、API 取件、令牌</h1>
-<p class="lead">买 Outlook / Hotmail 账号时，常见的三种交付形态价格差一截。这篇按「能不能自动化」「要不要密码」「长期稳定性」三件事拆开讲。</p>
+<h1>微软邮箱三种取件方式对比与批量验收指南</h1>
+<p>本页是开源工具 <a href="https://github.com/yanjie989-ui/mail-fetch-tool">mail-fetch-tool</a> 的配套图文说明，用来帮第一次用脚本收信或批量拿号的朋友快速选对规格、少走弯路。</p>
 
-<h2>一、三种形态是什么</h2>
+<h2>一、三种取件方式怎么选</h2>
 <table>
-<tr><th>形态</th><th>拿到什么</th><th>适合谁</th></tr>
-<tr><td>网页版</td><td>邮箱地址 + 密码，直接登 outlook.com</td><td>人工操作：注册、收验证码、养号</td></tr>
-<tr><td>API 取件</td><td>取件地址（接口），按订单批量拉号</td><td>一次要几十上百个号、自己做批处理</td></tr>
-<tr><td>令牌（OAuth）</td><td>refresh_token，接 Graph / IMAP 收发信</td><td>只要收发信、不想反复登录</td></tr>
+  <tr><th>方式</th><th>适合谁</th><th>主要注意点</th></tr>
+  <tr><td>网页版登录</td><td>人工收发、养号、注册其他平台</td><td>需要配合 2FA 动态码；频繁换 IP 容易触发验证</td></tr>
+  <tr><td>API 取件地址</td><td>软件自动收码、批量读信</td><td>不需要频繁网页登录，直接按取件链接拉取邮件</td></tr>
+  <tr><td>OAuth 令牌（refresh_token）</td><td>开发者调接口、自研取件脚本</td><td>不要随意改密码或重复授权，避免令牌失效</td></tr>
 </table>
+<p>详细区别与购买建议：<a href="https://www.zkmarz520.cc/p/weiruan-youxiang-goumai">微软邮箱怎么买：三种取件方式完整对比</a>；令牌使用细节看：<a href="https://www.zkmarz520.cc/p/weiruan-youxiang-lingpai">微软邮箱令牌号使用与保活注意事项</a>。</p>
 
-<h2>二、选型就看三件事</h2>
-<ul>
-<li><strong>要不要密码</strong>：要登网页、要改密、要绑手机，只能选网页版或 API；只要收发信，令牌最省事。</li>
-<li><strong>要不要批量</strong>：一个个登，网页版够用；要自动化，必须有 API 或令牌。</li>
-<li><strong>要不要长期</strong>：令牌号在没被风控时最稳，一旦触发验证基本报废；网页版号要自己维护辅助邮箱。</li>
+<h2>二、批量拿 Outlook 号到货后的 4 步验收</h2>
+<ol>
+  <li><strong>核对卡密分列</strong>：按分隔符拆成「邮箱、密码、辅助邮箱、密钥/令牌」几列，先确认数量和后缀没发错。</li>
+  <li><strong>分前中后段随机抽检</strong>：每批抽 15～20 个号，间隔 20～30 秒去 <a href="https://login.live.com">login.live.com</a> 登录测试，不要一分钟内密集登录几十个号。</li>
+  <li><strong>分清辅助邮箱与 2FA</strong>：普通号尽快换绑自己的辅助邮箱（<a href="https://www.zkmarz520.cc/p/weiruan-fuzhu-youxiang">微软辅助邮箱修改步骤</a>）；2FA 号自带的辅助邮箱通常是临时收码邮，不要登录也不要改绑，只需核对 2FA 密钥能算出正确 6 位码（先同步电脑系统时间）。</li>
+  <li><strong>留好报错截图一次反馈</strong>：异常号记录行号和报错提示，连同卡密原文一次性发售后处理。也可以参考<a href="https://www.zkmarz520.cc/p/youxiang-fakawang">自动发卡平台下单与售后流程说明</a>。</li>
+</ol>
+
+<div class="box">
+<strong>新手避坑提醒：</strong>批量使用前先想清楚走「网页版还是 API 取件」。很多做邮件提取的朋友买成了纯网页密码号，结果软件没法直接读信，先看懂规格表再下单能省一半售后沟通。
+</div>
+
+<h2>三、常用选购与工具入口</h2>
+<ul class="links">
+  <li><a href="https://www.zkmarz520.cc/p/youxiang-pifa">邮箱批发：批量采购价格、规格与验号说明</a></li>
+  <li><a href="https://www.zkmarz520.cc/p/outlook-youxiang-pifa">Outlook 邮箱批发：后缀选择与套餐价格</a></li>
+  <li><a href="https://www.zkmarz520.cc/p/outlook-fuzhu-youxiang">Outlook 辅助邮箱怎么查、怎么改</a></li>
+  <li><a href="https://www.zkmarz520.cc/p/outlook-2fa-gongju">免费 2FA 动态码在线生成与卡密整理小工具</a></li>
+  <li><a href="https://zkmail-guide.blogspot.com/2026/12/blog-post_29.html">图文版：批量买 Outlook 到货抽检实操教程</a></li>
+  <li><a href="https://www.zkmarz520.cc/">zk 邮箱工作室官网（自动发卡、24 小时取货）</a></li>
 </ul>
 
-<h2>三、两个最容易翻车的点</h2>
-<ul>
-<li><strong>同一出口 IP 批量登录</strong>：几十个号挂一个 IP，第二天能活一半算运气好。按 IP 分组、小量放量。</li>
-<li><strong>辅助邮箱</strong>：买回来第一件事确认辅助邮箱能不能改，改不了等于没有找回路径；2FA 号改安全信息可能要二次验证。</li>
-</ul>
-
-<h2>四、怎么判断卖家靠不靠谱</h2>
-<p>页面上有实时库存数字（不是只写「有货」）、下单自动发卡密、能按订单号自助查单，这三点比任何宣传都实在。库存是真·实时的，说明不会把已经挂掉的死号发给你。</p>
-
-<h2>相关阅读</h2>
-<ul>
-<li><a href="https://www.zkmarz520.cc/p/weiruan-youxiang-goumai">三种取件方式的完整对比与操作步骤</a></li>
-<li><a href="https://www.zkmarz520.cc/p/weiruan-youxiang-lingpai">令牌号怎么用、哪些操作会让令牌失效</a></li>
-<li><a href="https://www.zkmarz520.cc/p/outlook-fuzhu-youxiang">Outlook 辅助邮箱怎么查、怎么改</a></li>
-<li><a href="https://www.zkmarz520.cc/">zk 邮箱工作室 · 微软 / 海外邮箱选购</a></li>
-</ul>
-
-<p class="note">以上为使用经验整理，不构成推荐。账号稳定性以商品标题与卡密说明为准，建议先小量测试再放量。</p>
-
-<footer>本文与 mail-fetch-tool 仓库配套，只讨论读取本人持有凭证的邮箱。</footer>
-</main>
+<hr>
+<p style="font-size:13px;color:#6b7280;">免责声明：本工具及说明仅供用户管理自己持有的邮箱凭证使用，请遵守各平台服务条款与当地法律法规。</p>
 </body>
 </html>
+
